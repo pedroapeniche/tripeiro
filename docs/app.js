@@ -132,9 +132,10 @@ function plan(o, t, base, t0, limit = 7) {
     if (!isFinite(A)) break;
     const legs = backward(N, o, t, A, q);
     if (!legs) break;
+    const from = q;
     q = legs[0].dep + 1;
     if (!sane(legs)) continue; // troca que só se faz de manhã (rede fechada à noite): não é opção
-    for (const alt of earlierFirstLegs(N, o, legs, q - 1)) if (sane([alt, ...legs.slice(1)])) out.push(mk([alt, ...legs.slice(1)], group));
+    for (const alt of earlierFirstLegs(N, o, legs, from)) if (sane([alt, ...legs.slice(1)])) out.push(mk([alt, ...legs.slice(1)], group));
     out.push(mk(legs, group));
     group++;
   }
