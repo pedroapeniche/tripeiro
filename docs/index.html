@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trip(eiro) · próximos metros do Porto</title>
+<meta name="description" content="App não oficial e gratuita com as próximas partidas do Metro do Porto, trocas e hora de chegada. Funciona offline.">
+<meta name="theme-color" content="#09090C">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Trip(eiro)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon-32.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="glow" id="glow"></div>
+<main class="wrap">
+  <header class="top">
+    <div>
+      <h1 class="brand" aria-label="Trip(eiro)"><svg class="logoT" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="133 245 758 652"><path d="M150 300 H372 A120 120 0 0 1 492 420 V880" fill="none" stroke="#199FDA" stroke-width="34" stroke-linecap="round"/><path d="M150 340 H372 A80 80 0 0 1 452 420 V880" fill="none" stroke="#C63920" stroke-width="34" stroke-linecap="round"/><path d="M150 380 H372 A40 40 0 0 1 412 420 V880" fill="none" stroke="#A3BE31" stroke-width="34" stroke-linecap="round"/><path d="M874 300 H652 A120 120 0 0 0 532 420 V880" fill="none" stroke="#EE731C" stroke-width="34" stroke-linecap="round"/><path d="M874 340 H652 A80 80 0 0 0 572 420 V880" fill="none" stroke="#736EB0" stroke-width="34" stroke-linecap="round"/><path d="M874 380 H652 A40 40 0 0 0 612 420 V880" fill="none" stroke="#EBBC14" stroke-width="34" stroke-linecap="round"/><rect x="452" y="262" width="120" height="76" rx="38" fill="#FFFFFF" stroke="#09090C" stroke-width="16"/></svg><span aria-hidden="true">rip</span><span class="eiro" aria-hidden="true">(eiro)</span></h1>
+      <p class="sub" id="fare">Próximos metros do Porto</p>
+    </div>
+    <span class="clock" id="clock"></span>
+    <button class="round" id="aboutBtn" aria-label="Sobre a app">i</button>
+  </header>
+
+  <div class="banner" id="installBanner" hidden>
+    <span>📲 <b>Instala o Trip(eiro)</b> no ecrã principal e usa-o como uma app, mesmo sem rede.</span>
+    <button class="pill on" data-install>Ver como</button>
+    <button class="x" id="bannerClose" aria-label="Fechar aviso">✕</button>
+  </div>
+
+  <section class="glass route">
+    <div class="rt">
+      <div class="rail" aria-hidden="true"><i class="o"></i><b></b><i class="d"></i></div>
+      <div class="st">
+        <label class="stn"><small>De</small><strong id="oName">—</strong><span class="badges" id="oLines"></span>
+          <select id="o" aria-label="Estação de origem"></select></label>
+        <label class="stn"><small>Para</small><strong id="tName">—</strong><span class="badges" id="tLines"></span>
+          <select id="t" aria-label="Estação de destino"></select></label>
+      </div>
+      <button class="swap" id="swap" aria-label="Trocar origem e destino">⇅</button>
+    </div>
+    <div class="chips" id="favs"></div>
+  </section>
+
+  <div class="chips when">
+    <button class="pill on" id="mNow">◷ Agora</button>
+    <label class="pill" id="mAt">▦ <span id="atLabel">Outra hora</span><input type="datetime-local" id="at" aria-label="Data e hora de partida"></label>
+    <button class="pill push" id="near">➤ Perto</button>
+  </div>
+  <p class="day" id="day"></p>
+
+  <section id="hero" aria-live="polite"></section>
+  <h2 class="dep-title" id="depTitle" hidden>Depois</h2>
+  <section id="list"></section>
+
+  <section class="support" aria-labelledby="supTitle">
+    <span class="support-txt">
+      <b id="supTitle">Queres apoiar este projeto?</b>
+      <small>O Trip(eiro) é grátis, sem anúncios e feito nos tempos livres. O próximo objetivo é juntar <strong>99 €</strong> para a conta de programador da Apple e pôr a app na <strong>App Store</strong>: instalação direta, avisos para não perderes a troca e widgets com o próximo metro.</small>
+      <small>A web app continua sempre grátis, aconteça o que acontecer.</small>
+    </span>
+    <a class="support-btn" href="https://revolut.me/pedroa9xti" target="_blank" rel="noopener">☕ Paga-me um café</a>
+  </section>
+
+  <footer class="foot">
+    <p class="foot-actions"><button class="pill" data-install id="installPill">📲 Instalar no telemóvel</button><a class="pill" id="reportLink" href="#" target="_blank" rel="noopener">⚠︎ Reportar erro</a></p>
+    <p id="status">A carregar horários…</p>
+    <p>Horários <b>planeados</b>: não incluem atrasos, perturbações nem obras. Informação oficial e em tempo real: <a href="https://www.metrodoporto.pt" target="_blank" rel="noopener">metrodoporto.pt</a>. Transbordo com pelo menos 2 min.</p>
+    <p><strong>App não oficial</strong>, sem ligação à Metro do Porto. <button class="link" data-about>Sobre</button> · <button class="link" data-terms>Termos de utilização</button> · <button class="link" data-privacy>Privacidade</button></p>
+    <p class="credit">Desenvolvido por <a href="https://github.com/pedroapeniche" target="_blank" rel="noopener">Pedro Peniche</a> · Porto</p>
+  </footer>
+</main>
+
+<dialog id="picker" class="sheet picker"><div class="sheet-in">
+  <div class="sheet-head"><h2 id="pickTitle">De onde?</h2><button class="round" data-close aria-label="Fechar">✕</button></div>
+  <input type="search" id="q" class="search" placeholder="Procurar estação" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" aria-label="Procurar estação">
+  <ul class="plist" id="plist" role="listbox"></ul>
+</div></dialog>
+
+<dialog id="ride" class="sheet"><div class="sheet-in" id="rideBody"></div></dialog>
+
+<dialog id="notice" class="sheet"><div class="sheet-in">
+  <div class="sheet-head"><h2>Antes de começares</h2></div>
+  <p><b>O Trip(eiro) é uma app não oficial</b>, feita por um utilizador do metro. Não tem ligação à Metro do Porto, S.A., à ViaPorto nem à TMP / Andante.</p>
+  <p>Mostra os <b>horários planeados</b> que a Metro do Porto publica (dados: Metro do Porto, S.A.). Não inclui atrasos, perturbações nem obras. Em caso de dúvida, confirma nos canais oficiais.</p>
+  <p>Não há contas, publicidade nem recolha de dados.</p>
+  <button class="btn" id="noticeOk">Percebi</button>
+  <p style="margin-top:12px;font-size:13px"><button class="link" data-terms>Termos de utilização</button> · <button class="link" data-privacy>Privacidade</button></p>
+</div></dialog>
+
+<dialog id="installDlg" class="sheet"><div class="sheet-in">
+  <div class="sheet-head"><h2>Instalar no telemóvel</h2><button class="round" data-close aria-label="Fechar">✕</button></div>
+  <p>Fica com um ícone no ecrã principal, abre em ecrã inteiro e funciona sem rede. Não ocupa quase espaço e não precisa da App Store nem da Play Store.</p>
+  <div class="tabs" role="tablist">
+    <button role="tab" class="tab" data-tab="ios" aria-selected="true">iPhone / iPad</button>
+    <button role="tab" class="tab" data-tab="android" aria-selected="false">Android</button>
+  </div>
+  <section class="tabpane" data-pane="ios">
+    <ol class="steps">
+      <li><span class="n">1</span><div><b>Abre esta página no Safari</b><small>Se estás noutra app (Instagram, WhatsApp…), toca em ⋯ › <i>Abrir no Safari</i>. No Chrome do iPhone também funciona.</small></div></li>
+      <li><span class="n">2</span><div><b>Toca em Partilhar</b> <span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 11v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8"/></svg></span><small>Está na barra de baixo. Nas versões mais recentes do iOS pode estar dentro do botão <b>⋯</b>.</small></div></li>
+      <li><span class="n">3</span><div><b>Escolhe "Adicionar ao ecrã principal"</b> <span class="ico">＋</span><small>Se não aparecer, desliza a lista para baixo ou toca em <i>Ver mais</i>.</small></div></li>
+      <li><span class="n">4</span><div><b>Confirma em "Adicionar"</b><small>O ícone do Trip(eiro) aparece no ecrã principal. Abre sempre por aí.</small></div></li>
+    </ol>
+  </section>
+  <section class="tabpane" data-pane="android" hidden>
+    <button class="btn" id="nativeInstall" hidden>📲 Instalar agora</button>
+    <ol class="steps">
+      <li><span class="n">1</span><div><b>Abre esta página no Chrome</b><small>Também funciona no Samsung Internet, Edge e Firefox.</small></div></li>
+      <li><span class="n">2</span><div><b>Toca no menu</b> <span class="ico">⋮</span><small>Os três pontos no canto superior direito. No Samsung Internet é o <b>≡</b> em baixo.</small></div></li>
+      <li><span class="n">3</span><div><b>Escolhe "Instalar app" ou "Adicionar ao ecrã principal"</b><small>No Samsung Internet: <i>Adicionar página a › Ecrã principal</i>.</small></div></li>
+      <li><span class="n">4</span><div><b>Confirma em "Instalar"</b><small>O Trip(eiro) fica na gaveta de apps e no ecrã principal.</small></div></li>
+    </ol>
+  </section>
+  <p class="tip">💡 Para atualizar, não é preciso fazer nada: os horários novos chegam sozinhos quando abres a app com rede.</p>
+</div></dialog>
+
+<dialog id="terms" class="sheet"><div class="sheet-in">
+  <div class="sheet-head"><h2>Termos de utilização</h2><button class="round" data-close aria-label="Fechar">✕</button></div>
+  <p>Ao usares o Trip(eiro) aceitas estes termos simples:</p>
+  <h3>1. Serviço gratuito e não oficial</h3><p>O Trip(eiro) é um projeto pessoal, gratuito e sem fins lucrativos. Não é um serviço da Metro do Porto, S.A. nem de qualquer operador ou autoridade de transportes, e não fala em nome deles.</p>
+  <h3>2. Informação indicativa</h3><p>Os horários, trocas, durações e preços são calculados a partir dos dados planeados publicados pela Metro do Porto e podem não corresponder à realidade (atrasos, perturbações, obras, alterações de serviço). A informação oficial prevalece sempre.</p>
+  <h3>3. Sem garantias nem responsabilidade</h3><p>O serviço é fornecido "tal como está" e pode estar indisponível ou desatualizado. Na máxima medida permitida por lei, o autor não é responsável por perdas ou danos resultantes do uso da informação, incluindo metros perdidos, atrasos ou despesas.</p>
+  <h3>4. Uso pessoal e razoável</h3><p>Usa a app para consulta pessoal. Não uses o serviço para sobrecarregar servidores de terceiros.</p>
+  <h3>5. Propriedade</h3><p>O código é aberto (licença MIT). Os dados de horários pertencem à Metro do Porto, S.A. As marcas e nomes de terceiros pertencem aos respetivos titulares e são usados apenas para identificar o serviço.</p>
+  <h3>6. Alterações e retirada</h3><p>Estes termos podem mudar. O projeto pode ser alterado ou retirado a qualquer momento.</p>
+</div></dialog>
+
+<dialog id="privacy" class="sheet"><div class="sheet-in">
+  <div class="sheet-head"><h2>Privacidade</h2><button class="round" data-close aria-label="Fechar">✕</button></div>
+  <p>O Trip(eiro) foi feito para <b>não recolher dados pessoais</b>.</p>
+  <h3>O que fica só no teu dispositivo</h3><p>A última origem e o último destino e os favoritos ficam no armazenamento local do teu browser. Podes apagá-los limpando os dados do site.</p>
+  <h3>Localização</h3><p>Só é pedida quando tocas em "Perto", para escolher a estação mais próxima. O cálculo é feito no teu dispositivo e a localização nunca é enviada nem guardada.</p>
+  <h3>Sem rastreamento</h3><p>Não há contas, cookies de rastreamento, analytics nem publicidade.</p>
+  <h3>Alojamento</h3><p>Esta página é servida pelo GitHub Pages (GitHub, Inc.), que, como qualquer servidor web, pode registar dados técnicos de acesso (por exemplo, o endereço IP) por razões de segurança. O Trip(eiro) não tem acesso a esses registos.</p>
+</div></dialog>
+
+<dialog id="about" class="sheet"><div class="sheet-in">
+  <div class="sheet-head"><h2>Sobre</h2><button class="round" data-close aria-label="Fechar">✕</button></div>
+  <p class="credit-box">Criado e desenvolvido por <b>Pedro Peniche</b>, utilizador diário do metro, como projeto pessoal, gratuito e de código aberto. <a href="https://github.com/pedroapeniche" target="_blank" rel="noopener">github.com/pedroapeniche</a></p>
+  <p>Se a app te dá jeito e quiseres apoiar, podes <a href="https://revolut.me/pedroa9xti" target="_blank" rel="noopener">pagar-me um café ☕</a>. A app continua sempre grátis e sem anúncios. Os donativos ajudam a levá-la à App Store.</p>
+  <h3>App não oficial</h3>
+  <p>O Trip(eiro) é um projeto independente e gratuito. Não é a app oficial da Metro do Porto e não tem qualquer ligação, patrocínio ou aprovação da Metro do Porto, S.A., da ViaPorto, da TMP / Andante ou de outra entidade de transportes.</p>
+  <p>"Metro do Porto", "Andante" e os nomes das linhas e estações pertencem aos respetivos titulares e são usados apenas para identificar o serviço. Não são usados logótipos oficiais.</p>
+  <h3>Dados</h3>
+  <p>Os horários vêm do ficheiro GTFS público "GTFS Horários (para aplicações)" disponibilizado pela Metro do Porto em <a href="https://www.metrodoporto.pt/pages/337" rel="noopener" target="_blank">metrodoporto.pt</a>, verificado automaticamente todos os dias. Dados: Metro do Porto, S.A.</p>
+  <p id="dataInfo"></p>
+  <p>São horários planeados: não incluem atrasos, perturbações, obras ou alterações de última hora. Para informação oficial e em tempo real, consulta sempre os canais da Metro do Porto. Os preços Andante são indicativos.</p>
+  <h3>Privacidade</h3>
+  <p>Não há contas, publicidade, cookies nem rastreamento. A localização só é usada no teu dispositivo, quando tocas em "Perto". Os favoritos ficam guardados apenas no teu browser.</p>
+  <h3>Sem garantias</h3>
+  <p>Fornecido "tal como está", sem garantias de exatidão ou disponibilidade. Confirma a informação nos canais oficiais antes de viagens importantes.</p>
+  <h3>Código aberto</h3>
+  <p>Código sob licença MIT. Sugestões ou pedidos: abre uma issue no <a id="repoLink" href="#" target="_blank" rel="noopener">repositório do projeto</a>.</p>
+  <p><button class="link" data-terms>Termos de utilização</button> · <button class="link" data-privacy>Privacidade</button></p>
+</div></dialog>
+
+<script src="app.js"></script>
+</body>
+</html>

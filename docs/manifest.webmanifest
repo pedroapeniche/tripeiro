@@ -1,0 +1,17 @@
+{
+  "name": "Trip(eiro) — próximos metros do Porto",
+  "short_name": "Trip(eiro)",
+  "description": "App não oficial com as próximas partidas do Metro do Porto, trocas e hora de chegada.",
+  "lang": "pt-PT",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#09090C",
+  "theme_color": "#09090C",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
